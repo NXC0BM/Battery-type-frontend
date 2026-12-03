@@ -5,7 +5,7 @@
 
 ## Запуск
 
-`npm ci`, затем `npm run dev`. Открыть http://127.0.0.1:53001/#/battery_type . Vite проксирует `/api` на NestJS :53000.
+`npm ci`, затем `npm run dev`. Открыть https://localhost:5401/#/battery_type . Vite проксирует `/api` на NestJS :5400.
 `npm run build` проверяет TypeScript и создаёт dist. Для mock: установить `VITE_BATTERY_TYPE_MOCK=true` перед сборкой.
 
 ## Страницы и действия
@@ -30,3 +30,6 @@ CLIP (`Xenova/clip-vit-base-patch32`, Transformers.js) работает в Web W
 
 
 Дополнение преподавателя от 25.11: CLIP сравнивает картинку с английским полем БД short_description_en только у карточек текущей страницы пагинации. Текстовые эмбеддинги кэшируются в Redux; изображение вычисляется при каждом поиске. Проверка: tools/verify_clip_redux.cjs в основном репозитории.
+
+
+HTTPS: npm run dev создаёт локальный сертификат в игнорируемой .cert и запускает Vite на 5401. /api проксируется к API :5400, /battery_type_media — к MinIO :59000. Автоматический mock разрешён только гостю при сетевой недоступности; вход, публикация и лайки не подменяются. Для ЛР6/7 отдельные ветки выбирают этап VITE_BATTERY_TYPE_STAGE=6/7: без CLIP и 3D-допа; PWA/HTTPS включены начиная с ЛР7.

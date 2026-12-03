@@ -2,13 +2,13 @@
   "name": "battery_type-frontend",
   "private": true,
   "version": "0.1.0",
-  "description": "Типы аккумуляторов — итоговая ЛР8",
+  "description": "РўРёРїС‹ Р°РєРєСѓРјСѓР»СЏС‚РѕСЂРѕРІ вЂ” РёС‚РѕРіРѕРІР°СЏ Р›Р 8",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node tools/prepare-cert.cjs && vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "api:generate": "swagger-typescript-api generate -p http://127.0.0.1:53000/api/docs-json -o src/modules/generated -n BatteryTypeApi.ts --axios"
+    "api:generate": "swagger-typescript-api generate -p http://127.0.0.1:5400/api/docs-json -o src/modules/generated -n BatteryTypeApi.ts --axios"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
