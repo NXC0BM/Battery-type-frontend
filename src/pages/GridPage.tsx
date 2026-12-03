@@ -23,7 +23,6 @@ export default function GridPage() {
   const [input, setInput] = useState(minCapacity),
     [items, setItems] = useState<BatteryType[]>([]),
     [visual, setVisual] = useState<BatteryType[] | null>(null),
-    [loadedScope, setLoadedScope] = useState(""),
     [offlineMock, setOfflineMock] = useState(false),
     [total, setTotal] = useState(0),
     [loading, load] = useState(false),
@@ -41,7 +40,6 @@ export default function GridPage() {
         if (active) {
           setItems(r.items);
           setOfflineMock(r.source === "mock");
-          setLoadedScope(`${minCapacity}:${page}:${refresh}`);
           setTotal(r.total);
         }
       })
