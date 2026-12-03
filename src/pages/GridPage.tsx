@@ -7,7 +7,6 @@ import {
   batteryTypeError,
   isMock,
   isNative,
-  labStage,
 } from "../modules/batteryApi";
 import { BatteryCard } from "../components/BatteryCard";
 import { CapacityFilter } from "../components/CapacityFilter";
@@ -18,7 +17,6 @@ import {
   setPage,
   loadBatteryTypePage,
 } from "../modules/store";
-import { BatteryTypeImageSearch } from "../components/BatteryTypeImageSearch";
 export default function GridPage() {
   const { minCapacity, page, user } = useBatteryType(),
     dispatch = useBatteryDispatch();
@@ -82,12 +80,7 @@ export default function GridPage() {
           update((i) => i + 1);
         }}
       />
-      {labStage >= 8 && <BatteryTypeImageSearch
-        key={`${minCapacity}:${page}:${refresh}`}
-        items={items}
-        disabled={offlineMock || loading || loadedScope !== `${minCapacity}:${page}:${refresh}`}
-        onResults={setVisual}
-      />}
+
       <button onClick={() => update((i) => i + 1)}>Обновить каталог</button>
       {offlineMock && !isMock && <p role="status">Сервер недоступен. Показаны демонстрационные данные только для просмотра.</p>}
       {error && <p role="alert">{error}</p>}
